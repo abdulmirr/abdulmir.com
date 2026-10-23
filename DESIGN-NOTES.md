@@ -1,50 +1,34 @@
-# abdulmir-v2 — design notes (duplicate of david.kjelkerud.com)
+# abdulmir.com — design notes (layout after henrybpan.com)
 
-Static site, no build step. Serve with `npx serve .` (clean URLs: `/work` → `work/index.html`).
+Static site, no build step. Serve with `npx serve .` (pages live at `/about/`, `/work/`, `/work/<slug>/`).
 
-## Structure (Abdul's version)
-- `index.html` — home: top-bar (bold `@creativesoldr` wordmark → `/`, nav: about / work / blog), carousel photo, short intro, contact nav (contact / linkedin / instagram / x)
-- `about/index.html` — article layout with the copy from abdulmir.com/about.html (h1, paragraphs, h2 sections, list, end photo)
-- `work/index.html` — text-only list in the 660px column: `.project` blocks = h2 (favicon + title, links to the detail page; hover = black underline, no color change), description, then small gray `.years` date line (16px, not italic). No media on the list page. Order: favorite, human delta, built by abdul, combat / mir (same order in every detail page's `nav.work` footer). "output" is kept in the source inside an HTML comment (`<!-- hidden for now`).
-- Detail pages (article layout after david.kjelkerud.com/work/*): `work/favorite/`, `work/human-delta/`, `work/built-by-abdul/`, `work/combat/`. Copy is deliberately short and plain (Abdul asked for no fluff / no AI-sounding text). Favorite makes no mention of a cofounder.
-  - favorite: copy + media from ahunbaev.com/work/favorite (two autoplay videos, five site shots)
-  - combat: Mir Studio tech packs (28 pages rendered from the Drive PDF → `techpacks/`) and Combat Journal Vol. I (68 pages from ahunbaev.com → `journal/`), both in a horizontal scroll-snap `.strip` with prev/next buttons and a page counter
-  - human delta: written for a stranger — "In 3 months I shipped" list, then The audit tool / Outbound / Dinners / Ads / Automations / Handoff, in plain language with the numbers. Sourced from the Human-Delta-LeadMagnet repo docs (gtm-onboarding-aug-2026.md); public-safe only — no pricing, deal states, prospect/contact names. The two screenshots sit side by side in a `.pair` grid (stacks on mobile) and open in a `.lightbox` on click (Escape / click closes).
-  - built by abdul: about-page story + n8n creator profile (9 templates, 74k+ uses), hero is a crop of the n8n profile
-- "blog" nav item links out to https://abdulmirr.substack.com/ (original "photos" page removed)
-- `site.css` — all styles (single file). Wordmark under `.top-bar .logo-link`: leerob.com treatment (local Iowan Old Style Bold, Palatino/Georgia fallback, -0.02em, #282828, hover opacity .72) at 28px desktop / 22px mobile
-- Favicons (`favicon-16/32`, `apple-touch-icon`) generated from `abdul-pfp.jpg`
-- `_reference/original/` — raw HTML/CSS as scraped, untouched
+## Structure
+- `index.html` — link page centered both ways in the viewport (`min-height: 100svh`): avatar (`pfp.webp`) → name → social icons (Instagram, Substack, LinkedIn, X) → one-line bio (`text-wrap: balance`) → one row of text links (About / Work / Blog) → outlined "Contact" pill (mailto). Each block rises in on load, staggered 60ms.
+- `about/index.html` — `.wrap` article: muted home-link, `.title`, `.prose` (h2 History / More about me), photo at the end.
+- `work/index.html` — each project is one `a.project` grid: icon in a 1.35rem gutter, title (1.25rem/500) with dates right-aligned (.82rem muted), description underneath indented to the title (.95rem muted); 2.75rem between projects. Under 520px the dates drop under the title. Staggered `riseIn` (delay via `--i`). "Output" is still in an HTML comment.
+- Detail pages `work/favorite|human-delta|built-by-abdul|combat/` — `← Work` home-link, title, `.meta` line (dates · role), prose, media, hairline `.page-nav` listing all four projects (current page = `aria-current`, muted).
+  - Favorite is text only.
+  - Combat: two horizontal `.strip`s (tech packs, Combat Journal) with pill prev/next buttons, counter and caption.
+  - Every image wrapped in `a.zoom` (Human Delta `.pair`, all 96 Combat pages) opens a full-screen viewer; ←/→ buttons, arrow keys and swipe move through the other images in the same `.strip`/`.pair`, Escape or a click outside closes. The viewer shows the already-loaded thumbnail instantly, swaps in the `full/` file when it arrives, and preloads the neighbours.
+- `site.js` — strip navigation + the viewer (loaded `defer` on Human Delta and Combat).
+- `site.css` — everything, one cached file.
+- `resume.html` — redirect to the Google Drive resume.
 
-## Typography
-- Font: **Minion 3** (Adobe, `minion-3-1`), regular 400 + italic 400. Original loads via Typekit kit `byd3dcy`;
-  here it's self-hosted from `fonts/*.woff2` via `@font-face` at the top of `site.css`.
-  NOTE: Minion 3 is a licensed Adobe font — for production either use your own Adobe Fonts kit
-  (swap the `@font-face` block for `<link rel="stylesheet" href="https://use.typekit.net/XXXX.css">`)
-  or a free stand-in (closest: Crimson Pro / EB Garamond / Source Serif 4).
-- body: 20px / line-height 1.5, `-webkit-font-smoothing: antialiased`, color #333
-- h1 60px, h2 40px, h3 30px, weight 400, line-height 1.3
-- captions 16px gray, centered, not italic
-- mobile (≤768px): body 16px, h1 40px, h2 25px
+## Type
+- **Satoshi** 400/500/700 (Indian Type Foundry via Fontshare, ITF Free Font License — self-hosting allowed), self-hosted in `fonts/satoshi-*.woff2` (~25KB each), preloaded on every page, `font-display: swap`. Henry loads it from `api.fontshare.com`; self-hosting removes that render-blocking third-party request.
+- body `clamp(1rem, 1.2vw, 1.075rem)` / 1.6; name 700 `-0.015em`; titles 700 `clamp(1.6rem, 4vw, 2.1rem)`; prose h2 1.2rem 700.
 
-## Colors (CSS vars in :root)
-- text `--core-black #333333` · muted `--core-gray #808080`
-- accent: the var is still named `--core-blue` but is now abdulmir.com red `#b31d1d`; link underline `--core-light-blue` = `#f3dcdc`, `--core-middle-blue` = `#ecc9c9`
-- `--core-light-gray #E7E7E7` · `--core-ultralight-gray #F9F9F9`
-- the original's violet image wash (`--core-wash`) is no longer used as a background: `.image-background` and `.strip-container` are transparent, media sits on white with the `.image-box` shadow
+## Colors (`:root`)
+- `--paper #f9f8f5` subtle warm off-white (Henry uses cream `#ece8de`) · `--ink #1c1c1c` · `--mut #6b6b6b` · `--rule #dcd8cf` hairline · `--well #f0eee9` image placeholder. `theme-color` and the manifest match `--paper`. Prose links underline in `--rule`, turn `--ink` on hover.
 
-## Layout
-- `.main-container` max 1280px, padding 20px 20px 80px
-- widths: `--viewport-max 1280px`, `--viewport-half 768px` (was 960), `--viewport-para 660px` (all text blocks); `.image-container` capped at 1024px, `.video-container` / `.image-container-small` at 768px — media is ~20% narrower than the original
-- `.top-bar` flex space-between, margin 60px auto (30px mobile); nav gap 10px 30px, gray links, selected = black + 1px bottom border
-- `.intro-section` / `.headshot` max 512px, margin 100px auto (60px mobile)
-- p margin 30px 0 (20px mobile); `--item-margin 80px auto` (30px mobile) for images/galleries
-- links: no underline, 1px light-blue bottom border → blue on hover
-- single breakpoint: 768px
+## Motion (off under `prefers-reduced-motion`)
+- social icons: muted → ink + `translateY(-1px)`; home links: underline draws in from the center; pill: inverts; work titles: underline fades in; work list items and home blocks rise in on load; zoomable images: border darkens; viewer fades in.
 
-## Home photo
-- `abdul-carousel.jpg` in a `.polaroid` frame copied from myfavoriteapp.com (white, 5.5% sides / 15% bottom, soft shadow). Straight at rest; hover lifts 8px and tilts -1.2°. 270px wide, centered.
-
-## Logo
-- Original had an animated hand sprite (`ani-logo3.png` + `logo.js`) — replaced with the `@creativesoldr` text wordmark.
-- Wordmark uses Iowan Old Style (system font on macOS/iOS, same as leerob.com) so it gets a true bold; other platforms fall back to Palatino Linotype / Georgia.
+## Assets
+- Social SVGs are copied verbatim from henrybpan.com (Simple Icons paths, 24×24, `fill: currentColor`). Mail icon is Material Icons "mail".
+- All images are WebP, encoded with `sharp`:
+  - `pfp.webp` 264px (620px crop of the original polaroid photo), `about-abdul-and-ali.webp` 1280w, `icons/*.webp` 64px.
+  - Human Delta: `scan-*.webp` 1000w thumbnails, `full/scan-*.webp` 2880w for the viewer.
+  - Combat pages are rendered from the source PDFs (`Product Tech Packs.pdf`, `CombatJournalPrint-compressed.pdf`) with pdf.js in headless Chrome: thumbnails `techpacks/*.webp` 800w and `journal/*.webp` 600w, viewer files in `techpacks/full/` (2400w) and `journal/full/` (1400w).
+- Favicons (16/32 PNG + 180 apple-touch) are a 570px head-and-shoulders crop of the same photo.
+- Cache busting: favicon links carry `?v=4`, `site.css`/`site.js` `?v=3`. Bump them when those files change (`vercel.json` caches media for 7 days).

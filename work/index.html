@@ -1,59 +1,68 @@
-<html>
-  <head>
-    <title>Abdul Mir - Work</title>
-    <link rel="preload" href="/fonts/minion-3-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="/site.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-  </head>
-  <body>
-    <div class="main-container">
-      <div class="top-bar">
-        <a href="/" class="logo-link"><span class="at">@</span>creativesoldr</a>
-        <nav>
-            <a href="/about">about</a>
-            <a href="/work" class="selected">work</a>
-            <a href="https://abdulmirr.substack.com/">blog</a>
-        </nav>
-      </div>
-
-      <div class="project" id="favorite">
-        <h2><a href="/work/favorite/"><img src="/icons/favorite.webp" width="96" height="96" decoding="async" alt="" />Favorite</a></h2>
-        <p class="years">Currently</p>
-        <p>A library for everything you love. Save and rate your favorite movies, books, albums, podcasts and more.</p>
-      </div>
-
-      <div class="project" id="human-delta">
-        <h2><a href="/work/human-delta/"><img src="/icons/humandelta.webp" width="96" height="96" decoding="async" alt="" />Human Delta</a></h2>
-        <p class="years">May 2026 &ndash; August 2026</p>
-        <p>Ran GTM for an AI knowledge startup. Shipped a free audit tool, built the target lists and playbooks, and ran outbound.</p>
-      </div>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Abdul Mir</title>
+  <meta name="description" content="Things Abdul Mir has built: Favorite, Human Delta, Built by Abdul and Combat / Mir.">
+  <meta name="theme-color" content="#f9f8f5">
+  <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <main class="wrap">
+    <a class="home-link" href="/">Abdul Mir</a>
+    <h1 class="title">Work</h1>
+    <ul class="projects">
+      <li class="item" style="--i:0">
+        <a class="project" href="/work/favorite/">
+          <img class="row-icon" src="/icons/favorite.webp" alt="" width="61" height="64">
+          <span class="row-title">Favorite</span>
+          <span class="row-meta">Currently</span>
+          <p class="row-desc">A library for everything you love. Save and rate your favorite movies, books, albums, podcasts and more.</p>
+        </a>
+      </li>
+      <li class="item" style="--i:1">
+        <a class="project" href="/work/human-delta/">
+          <img class="row-icon" src="/icons/humandelta.webp" alt="" width="64" height="64">
+          <span class="row-title">Human Delta</span>
+          <span class="row-meta">May 2026 &ndash; August 2026</span>
+          <p class="row-desc">Ran GTM for an AI knowledge startup. Shipped a free audit tool, built the target lists and playbooks, and ran outbound.</p>
+        </a>
+      </li>
       <!-- hidden for now
-      <div class="project" id="output">
-        <h2><a href="https://output-app.com/"><img src="/icons/output.svg" width="96" height="96" decoding="async" alt="" />Output</a></h2>
-        <p class="years">2026</p>
-        <p>A productivity tool to track your output and be more intentional with your time.</p>
-      </div>
+      <li class="item">
+        <a class="project" href="https://output-app.com/">
+          <img class="row-icon" src="/icons/output.svg" alt="">
+          <span class="row-title">Output</span>
+          <span class="row-meta">2026</span>
+          <p class="row-desc">A productivity tool to track your output and be more intentional with your time.</p>
+        </a>
+      </li>
       -->
-
-      <div class="project" id="built-by-abdul">
-        <h2><a href="/work/built-by-abdul/"><img src="/icons/builtbyabdul.jpeg" width="96" height="96" decoding="async" alt="" />Built by Abdul</a></h2>
-        <p class="years">April 2025 &ndash; December 2025</p>
-        <p>Started an AI automation agency. Built GTM and marketing workflows in n8n and shared the templates with the community.</p>
-      </div>
-
-      <div class="project" id="combat">
-        <h2><a href="/work/combat/"><img src="/icons/combat.webp" width="96" height="96" decoding="async" alt="" />Combat / Mir</a></h2>
-        <p class="years">April 2022 &ndash; May 2025</p>
-        <p>Started as Mir Studio, the clothing brand I launched at 15. Became Combat with my friend: new identity, a first collection, a pop-up in NY and a magazine.</p>
-      </div>
-
-    </div>
-  </body>
+      <li class="item" style="--i:2">
+        <a class="project" href="/work/built-by-abdul/">
+          <img class="row-icon" src="/icons/builtbyabdul.webp" alt="" width="64" height="64">
+          <span class="row-title">Built by Abdul</span>
+          <span class="row-meta">April 2025 &ndash; December 2025</span>
+          <p class="row-desc">Started an AI automation agency. Built GTM and marketing workflows in n8n and shared the templates with the community.</p>
+        </a>
+      </li>
+      <li class="item" style="--i:3">
+        <a class="project" href="/work/combat/">
+          <img class="row-icon" src="/icons/combat.webp" alt="" width="64" height="64">
+          <span class="row-title">Combat / Mir</span>
+          <span class="row-meta">April 2022 &ndash; May 2025</span>
+          <p class="row-desc">Started as Mir Studio, the clothing brand I launched at 15. Became Combat with my friend: new identity, a first collection, a pop-up in NY and a magazine.</p>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
 </html>

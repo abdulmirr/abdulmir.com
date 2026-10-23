@@ -2,9 +2,9 @@
     "name": "Abdul Mir",
     "short_name": "Abdul Mir",
     "icons": [
-        { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+        { "src": "/apple-touch-icon.png?v=4", "sizes": "180x180", "type": "image/png" }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#f9f8f5",
+    "background_color": "#f9f8f5",
     "display": "standalone"
 }

@@ -1,73 +1,38 @@
-<html>
-  <head>
-    <title>Abdul Mir - Favorite</title>
-    <link rel="preload" href="/fonts/minion-3-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="/site.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-  </head>
-  <body>
-    <div class="main-container">
-      <div class="top-bar">
-        <a href="/" class="logo-link"><span class="at">@</span>creativesoldr</a>
-        <nav>
-            <a href="/about">about</a>
-            <a href="/work" class="selected">work</a>
-            <a href="https://abdulmirr.substack.com/">blog</a>
-        </nav>
-      </div>
-        <h1>Favorite</h1>
-        <ul class="article-metadata">
-          <li>Currently</li>
-        </ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorite — Abdul Mir</title>
+  <meta name="description" content="Favorite is a digital library for your taste.">
+  <meta name="theme-color" content="#f9f8f5">
+  <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <main class="wrap">
+    <a class="home-link" href="/work/">&larr; Work</a>
+    <h1 class="title">Favorite</h1>
+    <span class="meta">Currently</span>
 
-        <p>This is what I&rsquo;m building now.</p>
-        <p><a href="https://myfavoriteapp.com/">Favorite</a> is a digital library for your taste. Every book, film and album that shaped you, kept in one place and shared with the people whose taste you trust.</p>
-        <p>The idea came from a simple observation: the best recommendations I&rsquo;ve ever gotten came from a friend who knew me, not from an algorithm. Social media rewards attention over intention. Favorite is the quieter alternative, a library you build slowly and a feed made of what your people actually love.</p>
-
-        <h2>Taste grows socially</h2>
-        <p>You follow your people and see what they save and what they say about it. The feed uses AI to tune daily picks to your taste. Less algorithm slop, more &ldquo;your sharpest friend told you to watch this.&rdquo;</p>
-
-        <div class="strip-container">
-          <div class="strip landscape">
-            <video loop muted playsinline preload="none" data-autoplay poster="/work/favorite/intro.webp" width="1200" height="750"><source src="/work/favorite/intro.mp4" type="video/mp4"></video>
-            <img src="/work/favorite/site-0.webp" width="1200" height="750" decoding="async" alt="Your taste, in one place" />
-            <img src="/work/favorite/site-1.webp" width="1200" height="750" decoding="async" alt="Every kind of favorite" loading="lazy" />
-          </div>
-          <div class="strip-nav">
-            <button class="prev" type="button">&larr;</button>
-            <span class="count">1 / 3</span>
-            <button class="next" type="button">&rarr;</button>
-          </div>
-        </div>
-        <p class="caption">myfavoriteapp.com</p>
-
-        <nav class="work">
-          <a href="/work/favorite/" class="selected">Favorite</a>
-          <a href="/work/human-delta/">Human Delta</a>
-          <a href="/work/built-by-abdul/">Built by Abdul</a>
-          <a href="/work/combat/">Combat / Mir</a>
-        </nav>
+    <div class="prose">
+      <p>This is what I&rsquo;m building now.</p>
+      <p><a href="https://myfavoriteapp.com/">Favorite</a> is a digital library for your taste. Every book, film and album that shaped you, kept in one place and shared with the people whose taste you trust.</p>
+      <p>The idea came from a simple observation: the best recommendations I&rsquo;ve ever gotten came from a friend who knew me, not from an algorithm. Social media rewards attention over intention. Favorite is the quieter alternative, a library you build slowly and a feed made of what your people actually love.</p>
     </div>
-    <script>
-      // start the video only once it scrolls into view, so it doesn't compete with the page load
-      (() => {
-        const v = document.querySelector("video[data-autoplay]"); if (!v) return;
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.play().catch(() => {}); io.disconnect(); } }), { rootMargin: "200px" });
-        io.observe(v);
-      })();
-      document.querySelectorAll(".strip-container").forEach(c => {
-        const strip = c.querySelector(".strip"), imgs = [...strip.querySelectorAll("img, video")], count = c.querySelector(".count");
-        const step = () => (imgs[0].getBoundingClientRect().width + 3);
-        c.querySelector(".prev").addEventListener("click", () => strip.scrollBy({ left: -step() * 2, behavior: "smooth" }));
-        c.querySelector(".next").addEventListener("click", () => strip.scrollBy({ left: step() * 2, behavior: "smooth" }));
-        if (count) strip.addEventListener("scroll", () => { count.textContent = (Math.min(imgs.length, Math.round(strip.scrollLeft / step()) + 1)) + " / " + imgs.length; });
-      });
-    </script>
-  </body>
+
+    <nav class="page-nav" aria-label="More work">
+      <a href="/work/favorite/" aria-current="page">Favorite</a>
+      <a href="/work/human-delta/">Human Delta</a>
+      <a href="/work/built-by-abdul/">Built by Abdul</a>
+      <a href="/work/combat/">Combat / Mir</a>
+    </nav>
+  </main>
+</body>
 </html>
