@@ -52,7 +52,9 @@
     var t = group[index].querySelector('img'), cs = getComputedStyle(box),
         W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
         H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom),
-        r = t.getAttribute('width') / t.getAttribute('height'),
+        // the loaded thumbnail's real shape wins (photo files can carry rotated
+        // dimensions); the width/height attributes cover a thumbnail still loading
+        r = t.naturalWidth && t.naturalHeight ? t.naturalWidth / t.naturalHeight : t.getAttribute('width') / t.getAttribute('height'),
         w = Math.min(W, H * r);
     img.style.width = w + 'px';
     img.style.height = w / r + 'px';

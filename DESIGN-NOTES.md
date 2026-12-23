@@ -3,7 +3,9 @@
 Static site, no build step. Serve with `npx serve .` (pages live at `/about/`, `/work/`, `/work/<slug>/`).
 
 ## Structure
-- `index.html` — link page centered both ways in the viewport (`min-height: 100svh`): avatar (`pfp.webp`) → name → social icons (Instagram, Substack, LinkedIn, X) → one-line bio (`text-wrap: balance`) → one row of text links (About / Work / Blog) → outlined "Contact" pill (mailto). Each block rises in on load, staggered 60ms.
+- `index.html` — link page centered both ways in the viewport (`min-height: 100svh`): Polaroid photo → name → social icons (Instagram, Substack, LinkedIn, GitHub, X, Email/mailto) → one-line bio (`text-wrap: balance`) → one row of text links (About / Work / Writing). The old "Contact" pill is gone; email is the last social icon. Each block rises in on load, staggered 60ms.
+- Home photo is a Polaroid (`.polaroid`): `polaroid.webp` 520px square crop (sharp, q82) of `_reference/source-images/abdulpfp.jpeg`, off-white frame with a thick bottom lip, tilted -2.5deg, straightens on hover. The third home link is now **Writing** (`/writing/`) instead of the Substack "Blog" link (Substack is still in the social icons).
+- `writing/index.html` — copy of henrybpan.com/writings: home-link, `.title`, `ul.list` rows (title + muted month), newest first. The 13 published Substack posts were converted from the Substack export into `writing/<slug>/index.html` (`← Writing`, title, optional subtitle `.essay-dek`, date + "Read on Substack ↗", `.prose`, Newsletter subscribe block). Images and galleries hotlink Substack's CDN (`substackcdn.com/image/fetch/w_…`), YouTube embeds use youtube-nocookie, Substack subscribe widgets were dropped, Substack-hosted video became a link to the post. Unpublished drafts were not converted. New pieces: copy any post folder, edit, add a row to the list.
 - `about/index.html` — `.wrap` article: muted home-link, `.title`, `.prose` (h2 History / More about me), photo at the end.
 - `work/index.html` — each project is one `a.project` grid: icon in a 1.35rem gutter, title (1.25rem/500) with dates right-aligned (.82rem muted), description underneath indented to the title (.95rem muted); 2.75rem between projects. Under 520px the dates drop under the title. Staggered `riseIn` (delay via `--i`). "Output" is still in an HTML comment.
 - Detail pages `work/favorite|human-delta|built-by-abdul|combat/` — `← Work` home-link, title, `.meta` line (dates · role), prose, media, hairline `.page-nav` listing all four projects (current page = `aria-current`, muted).
@@ -15,6 +17,7 @@ Static site, no build step. Serve with `npx serve .` (pages live at `/about/`, `
 - `resume.html` — redirect to the Google Drive resume.
 
 ## Type
+- **Advercase** Bold (Indieground Design) for the home name, every `.title`, and `.wrap h2/h3`, after henrybpan.com (`--serif`). `fonts/advercase-bold.otf` is currently the **free demo** (personal/non-commercial, must not be published), so it's listed in `.vercelignore`. Buy the full license, swap the file and remove that line before deploying.
 - **Satoshi** 400/500/700 (Indian Type Foundry via Fontshare, ITF Free Font License — self-hosting allowed), self-hosted in `fonts/satoshi-*.woff2` (~25KB each), preloaded on every page, `font-display: swap`. Henry loads it from `api.fontshare.com`; self-hosting removes that render-blocking third-party request.
 - body `clamp(1rem, 1.2vw, 1.075rem)` / 1.6; name 700 `-0.015em`; titles 700 `clamp(1.6rem, 4vw, 2.1rem)`; prose h2 1.2rem 700.
 
